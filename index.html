@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>直線方程式與斜率｜智光商工段考互動學習系統</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="geometry.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="generators.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">數學</div>
+        <div>
+          <h1>直線方程式與斜率｜互動學習系統</h1>
+          <p class="subtitle">智光商工日間部 115 學年度第 1 學期第二次段考（共 20 題完整解析與變式特訓）</p>
+        </div>
+      </div>
+      <div class="topbar-stats">
+        <div class="stat-pill">
+          <span class="stat-label">已熟練</span>
+          <strong id="header-mastered">0 / 20</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">待複習</span>
+          <strong id="header-review">0 題</strong>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="主要學習分頁">
+      <button class="nav-btn active" data-tab="overview">📊 考卷診斷與總覽</button>
+      <button class="nav-btn" data-tab="concepts">📐 觀念圖解實驗室</button>
+      <button class="nav-btn" data-tab="study">📖 逐題精講（20題）</button>
+      <button class="nav-btn" data-tab="quiz">✍️ 模擬測驗與變式題</button>
+      <button class="nav-btn" data-tab="mistakes">📌 錯題複習本</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div class="card-header">
+              <h2>原卷表現診斷報告</h2>
+              <span class="badge badge-info">座號 31</span>
+            </div>
+            <div class="score-summary">
+              <div class="score-box">
+                <div class="score-num">56<span>/ 60</span></div>
+                <div class="score-title">二、計算題（實作強項）</div>
+                <p class="score-note">10 題中有 7 題滿分，僅第 4、8、10 題因正負號或代入細節扣分。</p>
+              </div>
+              <div class="score-box warn">
+                <div class="score-num">63<span>/ 100</span></div>
+                <div class="score-title">全卷總覽（單選急需補強）</div>
+                <p class="score-note">第一大題單選題失分偏多，主要敗在「截距正負號」、「點斜式移項」與「垂直斜率關係」。</p>
+              </div>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary" id="btn-go-weakness">🔥 先練原卷錯題與扣分題</button>
+              <button class="btn btn-outline" id="btn-go-lab">📐 打開觀念實驗室</button>
+              <button class="btn btn-outline" id="btn-go-generator">⚡ 開始無限變式刷題</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>六大考點掌握度</h2>
+              <span class="badge">依原卷作答分析</span>
+            </div>
+            <div id="topic-breakdown" class="topic-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>試卷題目總表（點擊任一題立即進入詳解）</h2>
+            <div class="legend">
+              <span class="dot dot-ok"></span>原卷全對
+              <span class="dot dot-partial"></span>原卷部分扣分
+              <span class="dot dot-wrong"></span>原卷答錯
+            </div>
+          </div>
+          <div id="overview-matrix" class="question-matrix"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONCEPTS LAB -->
+      <section id="tab-concepts" class="tab-panel">
+        <div class="lab-grid">
+          <div class="card lab-canvas-card">
+            <div class="card-header">
+              <h2>互動坐標幾何實驗室</h2>
+              <div class="lab-modes">
+                <button class="chip active" data-lab="line">直線與截距面積</button>
+                <button class="chip" data-lab="relation">平行與垂直</button>
+                <button class="chip" data-lab="distance">點到直線距離</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="lab-canvas" width="560" height="420"></canvas>
+            </div>
+            <p class="canvas-hint" id="lab-hint">調整右側滑桿，即時觀察直線斜率、兩軸截距與三角形面積的變化。</p>
+          </div>
+
+          <div class="card lab-controls-card">
+            <div class="card-header">
+              <h2 id="lab-control-title">參數調整與即時計算</h2>
+            </div>
+            <div id="lab-controls"></div>
+            <div id="lab-readout" class="lab-readout"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>必考核心公式與常見陷阱速查</h2>
+          </div>
+          <div id="formula-cards" class="formula-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STEP-BY-STEP STUDY -->
+      <section id="tab-study" class="tab-panel">
+        <div class="study-toolbar card">
+          <div class="filter-group">
+            <label>題型篩選：</label>
+            <button class="chip active" data-filter="all">全部（20題）</button>
+            <button class="chip" data-filter="mc">單選題（10題）</button>
+            <button class="chip" data-filter="calc">計算題（10題）</button>
+            <button class="chip" data-filter="exam-wrong">原卷錯題／扣分題</button>
+          </div>
+          <div class="filter-group">
+            <label for="topic-select">考點：</label>
+            <select id="topic-select" class="select-input">
+              <option value="all">全部考點</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="study-layout">
+          <aside class="study-sidebar card">
+            <h3>題目列表</h3>
+            <div id="study-list" class="study-list"></div>
+          </aside>
+          <article class="study-detail card" id="study-detail"></article>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZ & GENERATOR -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="quiz-setup card" id="quiz-setup">
+          <div class="card-header">
+            <h2>選擇測驗與特訓模式</h2>
+          </div>
+          <div class="quiz-mode-grid">
+            <div class="mode-card" data-quiz-mode="exam-wrong">
+              <div class="mode-icon">🎯</div>
+              <h3>原卷錯題重點特訓</h3>
+              <p>精選原卷答錯或被扣分的題目，逐題重新挑戰，徹底消滅失分點。</p>
+              <button class="btn btn-primary">開始特訓</button>
+            </div>
+            <div class="mode-card" data-quiz-mode="full">
+              <div class="mode-icon">📝</div>
+              <h3>全卷 20 題模擬測驗</h3>
+              <p>完整重測整份段考試卷（含單選與計算題輸入檢核），測驗真實實力。</p>
+              <button class="btn btn-primary">開始模擬考</button>
+            </div>
+            <div class="mode-card" data-quiz-mode="dynamic">
+              <div class="mode-icon">⚡</div>
+              <h3>AI 動態變式題產生器</h3>
+              <p>根據原卷 8 大核心題型隨機出新數字！不背答案，真正練會解題步驟。</p>
+              <div class="dynamic-options">
+                <label>題數：
+                  <select id="dynamic-count" class="select-input">
+                    <option value="5">5 題快刷</option>
+                    <option value="8" selected>8 題全考點</option>
+                    <option value="12">12 題強化</option>
+                  </select>
+                </label>
+              </div>
+              <button class="btn btn-accent" id="btn-start-dynamic">生成全新題組</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-runner card hidden" id="quiz-runner">
+          <div class="quiz-header">
+            <div>
+              <span class="badge badge-info" id="quiz-mode-label">模擬測驗</span>
+              <span class="quiz-progress" id="quiz-progress-text">第 1 / 10 題</span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-quit-quiz">結束並返回</button>
+          </div>
+          <div class="progress-bar"><div id="quiz-progress-fill" class="progress-fill"></div></div>
+          <div id="quiz-question-area"></div>
+        </div>
+
+        <div class="quiz-summary card hidden" id="quiz-summary"></div>
+      </section>
+
+      <!-- TAB 5: MISTAKES NOTEBOOK -->
+      <section id="tab-mistakes" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>個人錯題與待複習本</h2>
+              <p class="subtitle">包含自動匯入的原卷失分題，以及你在測驗中答錯或手動標記「需複習」的題目。</p>
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary" id="btn-practice-mistakes">複習本重測</button>
+              <button class="btn btn-outline" id="btn-reset-progress">重置學習紀錄</button>
+            </div>
+          </div>
+          <div id="mistakes-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
